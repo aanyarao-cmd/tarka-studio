@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AppCheck by TARKA Studio - Sample report</title>
+<style>
+body{font-family:Georgia,serif;color:#1d1d1f;max-width:780px;margin:40px auto;padding:0 28px;line-height:1.5;font-size:14px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin-top:30px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.meta{color:#666;font-size:12px;margin-bottom:24px}.banner{background:#fff4e5;border:1px solid #f0c27b;padding:8px 12px;font-size:12px;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}
+.c{color:#fff;background:#b00020;padding:1px 6px;border-radius:3px;font-size:11px}.h{color:#fff;background:#d35400;padding:1px 6px;border-radius:3px;font-size:11px}
+.m{color:#000;background:#f1c40f;padding:1px 6px;border-radius:3px;font-size:11px}.l{color:#fff;background:#2e7d32;padding:1px 6px;border-radius:3px;font-size:11px}
+pre{background:#f6f6f6;padding:10px;font-size:12px;white-space:pre-wrap}
+.score{font-size:40px;font-weight:bold;color:#d35400}
+</style></head><body>
+<div class="banner">SAMPLE REPORT. "PlanPal" is a fictitious app used to show the format. No real company or data is described.</div>
+<h1>AppCheck by TARKA Studio: Security review</h1>
+<div class="meta">App: PlanPal (planpal.example) · Built with: Lovable + Supabase + Stripe + OpenAI · Review window: 2 to 3 January 2027 · Authorised by: founder, signed 2 January 2027</div>
+
+<h2>Summary</h2>
+<p><span class="score">Red</span> &nbsp; 2 Critical, 1 High, 2 Medium, 1 Low. 19 of 25 checks passed.</p>
+<p>Any logged-in user can read every other user's plans and email addresses, and the OpenAI key in the front end lets anyone run up your AI bill. Both are fixed by the changes below in under an hour. Nothing else blocks launch.</p>
+
+<table><tr><th>#</th><th>Finding</th><th>Severity</th><th>Check</th></tr>
+<tr><td>1</td><td>Table <code>plans</code> readable by any logged-in user</td><td><span class="c">Critical</span></td><td>A2, A3</td></tr>
+<tr><td>2</td><td>OpenAI secret key shipped in the JavaScript bundle</td><td><span class="c">Critical</span></td><td>B10</td></tr>
+<tr><td>3</td><td><code>profiles.is_pro</code> can be set by the user, unlocking paid features</td><td><span class="h">High</span></td><td>D17</td></tr>
+<tr><td>4</td><td><code>avatars</code> storage bucket is public and lists all files</td><td><span class="m">Medium</span></td><td>A7</td></tr>
+<tr><td>5</td><td>No rate limit on the AI endpoint</td><td><span class="m">Medium</span></td><td>E20</td></tr>
+<tr><td>6</td><td>Missing Content-Security-Policy header</td><td><span class="l">Low</span></td><td>F22</td></tr></table>
+
+<h2>Finding 1: other users' plans are readable</h2>
+<p><b>What we saw:</b> logged in as our test user A, a request to <code>/rest/v1/plans?select=*</code> returned 3 rows belonging to our test user B. The policy on <code>plans</code> is <code>using (true)</code> for the authenticated role.</p>
+<p><b>Why it matters:</b> any user can download every plan and the email stored with it. That is a reportable personal-data breach under GDPR and most US state laws.</p>
+<p><b>Fix (paste into the Supabase SQL editor):</b></p>
+<pre>drop policy if exists "read plans" on public.plans;
+create policy "owner reads own plans" on public.plans
+  for select to authenticated using (user_id = auth.uid());
+create policy "owner writes own plans" on public.plans
+  for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());</pre>
+<p><b>Or tell your AI builder:</b> "Make every row in the plans table visible and editable only by the user whose user_id matches auth.uid()."</p>
+
+<h2>Finding 2: OpenAI key in the front end</h2>
+<p><b>What we saw:</b> a string beginning <code>sk-proj-</code> in <code>assets/index-*.js</code>.</p>
+<p><b>Fix:</b> revoke the key in the OpenAI dashboard today, create a new one, and call OpenAI only from a Supabase Edge Function that checks the user's session. We include a 20-line Edge Function you can paste.</p>
+
+<h2>Finding 3: users can make themselves Pro</h2>
+<p><b>What we saw:</b> an update to our own row in <code>profiles</code> setting <code>is_pro = true</code> succeeded, and paid features unlocked.</p>
+<p><b>Fix:</b> remove <code>is_pro</code> from what users can update (column privileges or a trigger), and set it only from the Stripe webhook running with the service role.</p>
+
+<p style="margin-top:30px;color:#666;font-size:12px">Findings 4 to 6 follow the same layout in a full report. A free re-check of fixed items is included within 14 days. AppCheck by TARKA Studio</p>
+</body></html>

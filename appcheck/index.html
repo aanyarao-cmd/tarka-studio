@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppCheck by TARKA Studio | Security review for apps built with Lovable, Bolt, Replit and Cursor</title>
+<meta name="description" content="A fixed-price security review for AI-built apps. 25 checks, a report in 48 hours, fixes you can paste into your builder. $490.">
+<meta property="og:title" content="AppCheck by TARKA Studio: is your AI-built app leaking user data?">
+<meta property="og:description" content="25 checks, report in 48 hours, $490 flat. Only with your written permission.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181d;background:#fbfaf7;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}header{padding:22px 0;font-weight:700;letter-spacing:.2px}
+.hero{padding:40px 0 24px}h1{font-size:40px;line-height:1.12;margin:0 0 16px}.sub{font-size:19px;color:#3c4048;max-width:680px}
+.cta{display:inline-block;margin-top:22px;background:#16181d;color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+.cta.alt{background:transparent;color:#16181d;border:1px solid #16181d;margin-left:10px}
+h2{font-size:24px;margin:46px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e6e3dc;border-radius:10px;padding:16px}.card b{display:block;margin-bottom:4px}
+.price{font-size:44px;font-weight:800}ol li{margin-bottom:8px}.faq b{display:block;margin-top:16px}
+footer{margin:60px 0 30px;color:#6b6f76;font-size:13px}
+</style></head><body><div class="wrap">
+<header><a href="/" style="color:inherit;text-decoration:none">TARKA Studio</a> · AppCheck</header>
+<section class="hero">
+<h1>Your app was built in a weekend. Is your users' data locked?</h1>
+<p class="sub">Apps built with Lovable, Bolt, Replit, v0 and Cursor often ship with the database open to any logged-in user, or with a paid API key in the browser. We check your app against 25 points and hand you the fixes, written so you can paste them straight into your builder.</p>
+<a class="cta" href="mailto:aanya.rao@thetarkaglobal.com?subject=AppCheck%20for%20my%20app">Book a review</a>
+<a class="cta alt" href="sample_report.html">See a sample report</a>
+</section>
+
+<h2>What we check</h2>
+<div class="grid">
+<div class="card"><b>Database access</b>Supabase row-level security, Firestore rules and storage buckets. Can user A read or change user B's data?</div>
+<div class="card"><b>Secrets</b>Service-role keys, OpenAI, Anthropic and Stripe keys shipped in your JavaScript or repo.</div>
+<div class="card"><b>Accounts</b>Sign-up, password reset, admin pages and role fields users should not be able to set.</div>
+<div class="card"><b>Payments</b>Can someone make themselves "Pro" or reset their credits from the browser? Are Stripe webhooks verified?</div>
+<div class="card"><b>AI cost abuse</b>Open AI endpoints with no login or rate limit are a free API for strangers, on your bill.</div>
+<div class="card"><b>Basics</b>HTTPS, headers, CORS, error leaks and a privacy policy that matches what you collect.</div>
+</div>
+
+<h2>Price</h2>
+<p><span class="price">$490</span> flat per app. Report within 48 hours. Free re-check of anything you fix within 14 days.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>You email us your app's URL. We send a one-page authorisation: which URLs, which dates, and the test accounts we will create.</li>
+<li>You sign it and pay the invoice (PayPal, card, or bank transfer in USD, GBP, EUR, CAD, AUD or SGD).</li>
+<li>We test using only our own test accounts. Your real users' data is not read, changed or kept.</li>
+<li>Within 48 hours you get the PDF report: a traffic-light summary, each finding with proof and severity, and the exact fix.</li>
+</ol>
+
+<h2>Questions</h2>
+<div class="faq">
+<b>Will you test my app before I agree?</b>No. We do not touch any app without the owner's signed permission. That is the law in most countries and it is our rule.
+<b>Do I need to give you my code?</b>No. We test the live app from the outside, like an attacker would. If you want us to look at your repo too, you can share it.
+<b>What if you find nothing?</b>Then you have a clean report to show users, investors and app-store reviewers. That is worth having too.
+<b>Who are you?</b>AppCheck is run by TARKA Studio, a small team that builds and ships web apps for independent businesses. We review the app; we do not sell you tools or subscriptions.
+</div>
+<footer>AppCheck by TARKA Studio · aanya.rao@thetarkaglobal.com</footer>
+</div></body></html>
